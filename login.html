@@ -159,6 +159,7 @@
         </div>
     </div>
 
+    <script src="api.js?v=1774530235949"></script>
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             const authPanel = document.querySelector('.auth-panel');
@@ -167,30 +168,41 @@
             const loginForm = document.getElementById('loginForm');
             const signupForm = document.getElementById('signupForm');
 
-            // Function to handle form submission (for demonstration)
-            const handleFormSubmit = (event) => {
-                event.preventDefault();
-                const formId = event.target.id;
-                
-                // Display a simple message instead of a browser alert
+            // Show a simple message box (retained from original for UX)
+            const showMessage = (msg, isError = false) => {
                 const messageBox = document.createElement('div');
-                messageBox.className = 'fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-gray-800 text-white px-6 py-4 rounded-lg shadow-lg z-50';
-                
-                if (formId === 'loginForm') {
-                    messageBox.innerHTML = 'Login submitted! (This is a demo)';
-                } else if (formId === 'signupForm') {
-                    messageBox.innerHTML = 'Sign up submitted! (This is a demo)';
-                }
-                
+                messageBox.className = `fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 ${isError ? 'bg-red-600' : 'bg-green-600'} text-white px-6 py-4 rounded-lg shadow-lg z-50`;
+                messageBox.innerHTML = msg;
                 document.body.appendChild(messageBox);
-
-                setTimeout(() => {
-                    messageBox.remove();
-                }, 2000);
+                setTimeout(() => messageBox.remove(), 2000);
             };
 
-            loginForm.addEventListener('submit', handleFormSubmit);
-            signupForm.addEventListener('submit', handleFormSubmit);
+            loginForm.addEventListener('submit', async (event) => {
+                event.preventDefault();
+                const email = document.getElementById('loginEmail').value;
+                const password = document.getElementById('loginPassword').value;
+                try {
+                    await window.GoSikkimAPI.login(email, password);
+                    showMessage('Login successful! Redirecting...');
+                    setTimeout(() => window.location.href = 'index.html', 1000);
+                } catch(err) {
+                    showMessage('Login failed: ' + err.message, true);
+                }
+            });
+
+            signupForm.addEventListener('submit', async (event) => {
+                event.preventDefault();
+                const username = document.getElementById('signupUsername').value;
+                const email = document.getElementById('signupEmail').value;
+                const password = document.getElementById('signupPassword').value;
+                try {
+                    await window.GoSikkimAPI.signup(username, email, password);
+                    showMessage('Sign up successful! Redirecting...');
+                    setTimeout(() => window.location.href = 'index.html', 1000);
+                } catch(err) {
+                    showMessage('Sign up failed: ' + err.message, true);
+                }
+            });
 
             // Function to switch between login and sign-up forms
             const switchForms = (mode) => {
@@ -212,6 +224,5 @@
             });
         });
     </script>
-
 </body>
 </html>

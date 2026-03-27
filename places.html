@@ -531,7 +531,7 @@
                         </div>
                     </div>
                     
-                    <a href="#" class="cta-button">Book Now</a>
+                    <a href="#" class="cta-button" onclick="handleBooking(event, 'accommodation', 1)">Book Now</a>
                 </div>
             </div>
         </div>
@@ -602,7 +602,7 @@
                         </div>
                     </div>
                     
-                    <a href="#" class="cta-button">Book Now</a>
+                    <a href="#" class="cta-button" onclick="handleBooking(event, 'accommodation', 2)">Book Now</a>
                 </div>
             </div>
         </div>
@@ -673,7 +673,7 @@
                         </div>
                     </div>
                     
-                    <a href="#" class="cta-button">Book Now</a>
+                    <a href="#" class="cta-button" onclick="handleBooking(event, 'accommodation', 3)">Book Now</a>
                 </div>
             </div>
         </div>
@@ -708,6 +708,18 @@
                 document.body.style.overflow = 'auto';
             }
         });
+    </script>
+    <script src="api.js?v=1774530235956"></script>
+    <script>
+        function handleBooking(event, type, id) {
+            event.preventDefault();
+            if (window.GoSikkimAPI.isAuthenticated()) {
+                window.location.href = `booking.html?type=${type}&id=${id}`;
+            } else {
+                alert('Please login first to book a stay!');
+                window.location.href = 'login.html';
+            }
+        }
     </script>
 </body>
 </html>

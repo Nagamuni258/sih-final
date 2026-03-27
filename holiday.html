@@ -523,7 +523,7 @@
                         </div>
                     </div>
                     
-                    <a href="#" class="cta-button">Book This Adventure</a>
+                    <a href="#" class="cta-button" onclick="handleBooking(event, 'package', 4)">Book This Adventure</a>
                 </div>
             </div>
         </div>
@@ -590,7 +590,7 @@
                         </div>
                     </div>
                     
-                    <a href="#" class="cta-button">Book Photography Tour</a>
+                    <a href="#" class="cta-button" onclick="handleBooking(event, 'package', 5)">Book Photography Tour</a>
                 </div>
             </div>
         </div>
@@ -657,7 +657,7 @@
                         </div>
                     </div>
                     
-                    <a href="#" class="cta-button">Book Wellness Retreat</a>
+                    <a href="#" class="cta-button" onclick="handleBooking(event, 'package', 6)">Book Wellness Retreat</a>
                 </div>
             </div>
         </div>
@@ -692,6 +692,18 @@
                 document.body.style.overflow = 'auto';
             }
         });
+    </script>
+    <script src="api.js?v=1774530235944"></script>
+    <script>
+        function handleBooking(event, type, id) {
+            event.preventDefault();
+            if (window.GoSikkimAPI.isAuthenticated()) {
+                window.location.href = `booking.html?type=${type}&id=${id}`;
+            } else {
+                alert('Please login first to book a package!');
+                window.location.href = 'login.html';
+            }
+        }
     </script>
 </body>
 </html>
